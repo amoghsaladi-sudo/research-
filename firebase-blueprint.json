@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile and preferences for an authenticated student user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "schoolLevel": {
+          "type": "string",
+          "enum": ["High School", "Undergraduate"]
+        },
+        "graduationYear": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "gpa": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "primaryInterest": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "schoolLevel", "createdAt", "updatedAt"]
+    },
+    "ResearchApplication": {
+      "title": "ResearchApplication",
+      "description": "A tracked student summer research program application owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "directoryProgramId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "programName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["High School", "Undergraduate", "Both"]
+        },
+        "format": {
+          "type": "string",
+          "enum": ["Residential", "Hybrid", "Remote"]
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "stipendOrCost": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "deadline": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "programDates": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Researching", "In Progress", "Submitted", "Interview", "Accepted", "Waitlisted", "Declined"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Reach", "Target", "Safety"]
+        },
+        "targetLabOrPI": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "officialUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2500
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Bounded checklist of up to 25 requirement items"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "programName",
+        "institution",
+        "field",
+        "level",
+        "format",
+        "deadline",
+        "status",
+        "priority",
+        "checklist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EssayDraft": {
+      "title": "EssayDraft",
+      "description": "An essay prompt and draft linked to a tracked research application.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "applicationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "programName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "wordLimit": {
+          "type": "number"
+        },
+        "draftText": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Not Started", "Drafting", "Reviewing", "Final"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "applicationId",
+        "programName",
+        "title",
+        "wordLimit",
+        "draftText",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Recommender": {
+      "title": "Recommender",
+      "description": "A faculty, teacher, or mentor recommender tracked by the student.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "institution": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Not Asked", "Requested", "In Progress", "Submitted"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "linkedApplicationIds": {
+          "type": "array",
+          "description": "Bounded list of up to 25 linked application IDs"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "role",
+        "status",
+        "linkedApplicationIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "A milestone or deadline item in the student's summer program planner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Recommender", "Essay", "Transcript", "Financial aid", "Milestone", "Application"]
+        },
+        "dueDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "applicationId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "programName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "category",
+        "dueDate",
+        "done",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only student profile document."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ResearchApplication" },
+      "description": "Student's tracked summer research program applications."
+    },
+    "/users/{userId}/essays/{essayId}": {
+      "schema": { "$ref": "#/entities/EssayDraft" },
+      "description": "Essay drafts linked to tracked applications."
+    },
+    "/users/{userId}/recommenders/{recommenderId}": {
+      "schema": { "$ref": "#/entities/Recommender" },
+      "description": "Recommender contacts and letter submission status."
+    },
+    "/users/{userId}/plannerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "Custom or suggested milestones and deadlines in the student's planner."
+    }
+  }
+}

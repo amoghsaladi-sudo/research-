@@ -1,0 +1,6 @@
+{
+  "name": "LabBara",
+  "description": "Student summer research program directory, application pipeline, deadline tracker, and essay workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
