@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, CheckCircle2, FileText, FolderKanban } from 'lucide-react';
+import emblemSrc from '../assets/images/labbara_emblem_1796954962750.jpg';
+import morningBannerSrc from '../assets/images/dashboard_morning_banner_1797030058640.jpg';
 
 interface GoogleAuthGateProps {
   authReady: boolean;
@@ -8,8 +10,8 @@ interface GoogleAuthGateProps {
   onSignIn: () => void;
 }
 
-const EMBLEM_SRC = '/src/assets/images/labbara_emblem_1796954962750.jpg';
-const BANNER_SRC = '/src/assets/images/dashboard_morning_banner_1797030058640.jpg';
+const EMBLEM_SRC = emblemSrc;
+const BANNER_SRC = morningBannerSrc;
 
 export function GoogleAuthGate({
   authReady,

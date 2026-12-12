@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import emblemSrc from '../assets/images/labbara_emblem_1796954962750.jpg';
 import type { ActiveTab, UserProfile } from '../types/tracker';
 
 interface SidebarProps {
@@ -26,7 +27,7 @@ interface SidebarProps {
   onCloseMobile: () => void;
 }
 
-const EMBLEM_SRC = '/src/assets/images/labbara_emblem_1796954962750.jpg';
+const EMBLEM_SRC = emblemSrc;
 
 export function Sidebar({
   activeTab,

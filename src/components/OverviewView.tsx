@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronRight, Plus } from 'lucide-react';
+import morningBannerSrc from '../assets/images/dashboard_morning_banner_1797030058640.jpg';
 import type {
   ActiveTab,
   PlannerTask,
@@ -28,8 +29,7 @@ interface OverviewViewProps {
   onToggleTodayTask: (item: TodayTaskItem) => Promise<void>;
 }
 
-const MORNING_BANNER_SRC =
-  '/src/assets/images/dashboard_morning_banner_1797030058640.jpg';
+const MORNING_BANNER_SRC = morningBannerSrc;
 
 export function OverviewView({
   profile,

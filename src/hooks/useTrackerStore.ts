@@ -3,6 +3,7 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
 } from 'firebase/auth';
 import {
@@ -436,6 +437,31 @@ export function useTrackerStore() {
       await signInWithPopup(auth, googleProvider);
       setSyncNotice('Signed in with Google. Your workspace is synced.');
     } catch (error) {
+      const code =
+        error && typeof error === 'object' && 'code' in error
+          ? String((error as { code?: unknown }).code || '')
+          : '';
+      if (code === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectError) {
+          const msg =
+            redirectError instanceof Error
+              ? redirectError.message
+              : 'Unable to sign in with Google.';
+          setAuthError(msg);
+          return;
+        }
+      }
+      if (code === 'auth/unauthorized-domain') {
+        const host =
+          typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `Google Sign-In is blocked on "${host}" because it is not listed in Firebase Authorized Domains yet. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains.`
+        );
+        return;
+      }
       const message =
         error instanceof Error ? error.message : 'Unable to sign in with Google.';
       setAuthError(message);
